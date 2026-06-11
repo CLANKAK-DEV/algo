@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AlgoMaster — Révision Algorithmique Avancée</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <button class="burger" id="burgerBtn" aria-label="Menu">☰</button>
+  <div class="logo" onclick="go('dashboard')">⚡ Algo<span>Master</span></div>
+  <div class="searchbox">
+    <input type="text" id="searchInput" placeholder="🔍 Rechercher une notion, un algorithme… (ex: Dijkstra, ABR, glouton)" autocomplete="off">
+  </div>
+  <div class="topbar-right">
+    <div class="streak" id="globalScore" title="Score global">—</div>
+    <button class="theme-toggle" id="themeBtn" title="Basculer thème">🌙</button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar">
+    <div class="nav-section">Vue d'ensemble</div>
+    <a class="nav-item" data-view="dashboard" onclick="go('dashboard')">📊 Tableau de bord</a>
+
+    <div class="nav-section">Chapitres du cours</div>
+    <div id="navChapters"></div>
+    <a class="nav-item" data-view="schemas" onclick="go('schemas')">🗺️ Schémas visuels</a>
+
+    <div class="nav-section">Entraînement</div>
+    <a class="nav-item" data-view="quiz-setup" onclick="go('quiz-setup')">🎯 Quiz personnalisé</a>
+    <a class="nav-item" data-view="exams" onclick="go('exams')">📝 Examens blancs</a>
+    <a class="nav-item" data-view="traps" onclick="go('traps')">💣 Pièges du prof</a>
+    <a class="nav-item" data-view="wrong" onclick="go('wrong')">🔁 Mes erreurs</a>
+
+    <div class="nav-section">Dernière ligne droite</div>
+    <a class="nav-item" data-view="express" onclick="go('express')">⚡ Révision express</a>
+
+    <div class="sidebar-foot">
+      <div class="mini-progress"><div id="sideProgressBar"></div></div>
+      <span id="sideProgressTxt"></span>
+      <button class="link-btn" onclick="App.resetProgress()">Réinitialiser la progression</button>
+    </div>
+  </nav>
+
+  <main class="content" id="mainContent"></main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/data-core.js"></script>
+<script src="js/schemas.js"></script>
+<script src="js/q-ch1-graphes.js"></script>
+<script src="js/q-ch2-arbres.js"></script>
+<script src="js/q-ch3-pcc.js"></script>
+<script src="js/q-ch4-glouton.js"></script>
+<script src="js/q-ch5-dp.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
